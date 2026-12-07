@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { VehicleRecord } from '../types';
-import { formatCurrency } from '../utils/formatters';
+import { formatCurrency, refreshRecordDays } from '../utils/formatters';
 import { DEFAULT_BUSINESS_NAME } from '../utils/storage';
 import {
   Search,
@@ -83,7 +83,10 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     setShowEditNameModal(false);
   };
 
-  const filteredRecords = records.filter((r) => {
+  // Always compute live in-stock days based on today's date
+  const liveRecords = records.map((r) => refreshRecordDays(r));
+
+  const filteredRecords = liveRecords.filter((r) => {
     const matchesSearch =
       (r.title || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
       (r.plate || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -94,7 +97,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     if (!matchesSearch) return false;
 
     if (statusFilter === 'sold') return r.dayStatus === 'Sold';
-    if (statusFilter === 'in_stock') return r.dayStatus === 'In Stock';
+    if (statusFilter === 'in_stock') return r.dayStatus !== 'Sold';
     return true;
   });
 
@@ -220,7 +223,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              In Stock ({records.filter((r) => r.dayStatus === 'In Stock').length})
+              In Stock ({liveRecords.filter((r) => r.dayStatus !== 'Sold').length})
             </button>
             <button
               type="button"
@@ -231,7 +234,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              Sold ({records.filter((r) => r.dayStatus === 'Sold').length})
+              Sold ({liveRecords.filter((r) => r.dayStatus === 'Sold').length})
             </button>
           </div>
         </div>
@@ -288,8 +291,18 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                             {isSold ? 'SOLD' : 'IN STOCK'}
                           </span>
                           {r.totalDays !== null && (
-                            <span className="text-slate-500 dark:text-slate-400 font-mono text-[11px] shrink-0">
-                              {r.totalDays}d
+                            <span
+                              className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-300 font-mono font-bold text-[11px] shrink-0"
+                              title={
+                                isSold
+                                  ? `Sold in ${r.totalDays} days`
+                                  : `Automatically counting days in stock (${r.totalDays} days as of today)`
+                              }
+                            >
+                              {!isSold && (
+                                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                              )}
+                              <span>{r.totalDays}d</span>
                             </span>
                           )}
                         </div>
@@ -572,8 +585,18 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                               >
                                 {isSold ? 'SOLD' : 'IN STOCK'}
                               </span>
-                              <span className="text-slate-500 font-mono text-[11px]">
-                                {r.totalDays !== null ? `${r.totalDays}d` : '—'}
+                              <span
+                                className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-300 font-mono font-bold text-[11px]"
+                                title={
+                                  isSold
+                                    ? `Sold in ${r.totalDays} days`
+                                    : `Automatically counting days in stock (${r.totalDays} days as of today)`
+                                }
+                              >
+                                {!isSold && r.totalDays !== null && (
+                                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                                )}
+                                <span>{r.totalDays !== null ? `${r.totalDays}d` : '—'}</span>
                               </span>
                             </div>
                           </td>

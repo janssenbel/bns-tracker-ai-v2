@@ -1,4 +1,5 @@
 import { VehicleRecord } from '../types';
+import { refreshRecordDays } from './formatters';
 
 const STORAGE_KEY = 'car_inventory_offline_log';
 const THEME_KEY = 'belbros_theme';
@@ -15,10 +16,10 @@ export function getStoredRecords(): VehicleRecord[] {
     }
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed)) {
-      const cleaned = parsed.filter((r) => !LEGACY_SAMPLE_IDS.has(r.id));
-      if (cleaned.length !== parsed.length) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned));
-      }
+      const cleaned = parsed
+        .filter((r) => !LEGACY_SAMPLE_IDS.has(r.id))
+        .map((r) => refreshRecordDays(r));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned));
       return cleaned;
     }
     return [];

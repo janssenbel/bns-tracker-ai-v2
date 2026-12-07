@@ -1,6 +1,6 @@
 import { jsPDF } from 'jspdf';
 import { VehicleRecord } from '../types';
-import { formatCurrency } from './formatters';
+import { formatCurrency, calculateDays } from './formatters';
 
 export function generateDealSettlementPdf(
   record: VehicleRecord,
@@ -99,7 +99,17 @@ export function generateDealSettlementPdf(
   boxY += 12;
   doc.text(`Sold: ${record.dateSold || 'Still in Inventory (Active)'}`, margin + 12, boxY);
   boxY += 12;
-  doc.text(`Holding Period: ${record.totalDays !== null ? `${record.totalDays} Days` : 'N/A'}`, margin + 12, boxY);
+  const liveDays = calculateDays(record.dateBought || '', record.dateSold || '', record.createdAt);
+  const holdingDaysVal = liveDays.totalDays !== null ? liveDays.totalDays : record.totalDays;
+  doc.text(
+    `Holding Period: ${
+      holdingDaysVal !== null && holdingDaysVal !== undefined
+        ? `${holdingDaysVal} Days (${record.dateSold ? 'Sold' : 'In Stock'})`
+        : 'N/A'
+    }`,
+    margin + 12,
+    boxY
+  );
 
   // Right Box: Financial Summary
   const rightX = margin + boxWidth + 12;

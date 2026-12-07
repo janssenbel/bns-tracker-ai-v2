@@ -216,8 +216,11 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
     : 'NEW UNIT';
   const numericSell = parseFloat(sellPrice) || 0;
 
-  // Compute Days
-  const daysInfo = calculateDays(dateBought, dateSold);
+  // Compute Days Automatically (counts live from Date Bought up to today when In Stock, or to Date Sold when Sold)
+  const activeCreatedAt = activeUnitId
+    ? records.find((r) => r.id === activeUnitId)?.createdAt
+    : undefined;
+  const daysInfo = calculateDays(dateBought, dateSold, activeCreatedAt);
 
   // Compute Total Capital & Partner Outlays
   let totalSharesPct = 0;
@@ -635,7 +638,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
                 <label className="block text-[11px] font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400 truncate">
                   Date Bought
                 </label>
-                {dateBought && (
+                {dateBought ? (
                   <button
                     type="button"
                     onClick={() => setDateBought('')}
@@ -644,6 +647,21 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
                   >
                     <X className="w-2.5 h-2.5" />
                     <span>Clear</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const now = new Date();
+                      const yyyy = now.getFullYear();
+                      const mm = String(now.getMonth() + 1).padStart(2, '0');
+                      const dd = String(now.getDate()).padStart(2, '0');
+                      setDateBought(`${yyyy}-${mm}-${dd}`);
+                    }}
+                    className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/80 border border-blue-200 dark:border-blue-800/80 transition-colors cursor-pointer shrink-0"
+                    title="Set Date Bought to Today"
+                  >
+                    <span>Today</span>
                   </button>
                 )}
               </div>
@@ -700,8 +718,14 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
               />
             </div>
             <div className="col-span-2 sm:col-span-1 bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 flex sm:flex-col justify-between sm:justify-center items-center text-center">
-              <span className="text-[11px] font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                Total Days
+              <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                {!dateSold && (
+                  <span
+                    className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse shrink-0"
+                    title="Automatically counts days in stock every day"
+                  />
+                )}
+                <span>{dateSold ? 'Sold Holding Days' : 'In-Stock Days (Auto)'}</span>
               </span>
               <span className="text-sm font-black font-mono text-blue-600 dark:text-blue-400 sm:mt-0.5">
                 {daysInfo.label}

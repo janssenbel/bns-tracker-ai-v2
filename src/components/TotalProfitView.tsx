@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { VehicleRecord } from '../types';
-import { formatCurrency } from '../utils/formatters';
+import { formatCurrency, refreshRecordDays } from '../utils/formatters';
 import {
   Car,
   CheckCircle2,
@@ -56,7 +56,9 @@ export const TotalProfitView: React.FC<TotalProfitViewProps> = ({
     }
   > = {};
 
-  records.forEach((r) => {
+  const liveRecords = records.map((r) => refreshRecordDays(r));
+
+  liveRecords.forEach((r) => {
     const profit = r.profit || 0;
     const sell = r.sell || 0;
     const cap = r.totalCapital || 0;
@@ -118,7 +120,7 @@ export const TotalProfitView: React.FC<TotalProfitViewProps> = ({
   const avgTurnoverDays = soldCount > 0 ? Math.round(totalSoldDays / soldCount) : null;
 
   // Sorting leaderboard
-  const sortedRecords = [...records].sort((a, b) => {
+  const sortedRecords = [...liveRecords].sort((a, b) => {
     let diff = 0;
     if (sortField === 'profit') diff = (b.profit || 0) - (a.profit || 0);
     else if (sortField === 'margin') diff = (b.margin || 0) - (a.margin || 0);

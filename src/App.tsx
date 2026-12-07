@@ -10,7 +10,7 @@ import {
   getStoredBusinessName,
   saveBusinessName,
 } from './utils/storage';
-import { normalizePlate } from './utils/formatters';
+import { normalizePlate, refreshRecordDays } from './utils/formatters';
 import { Header } from './components/Header';
 import { Navigation } from './components/Navigation';
 import { CalculatorView } from './components/CalculatorView';
@@ -50,6 +50,46 @@ export default function App() {
       document.title = `${businessName} | Buy & Sell Settlement & Fleet Manager`;
     }
   }, [businessName]);
+
+  // Automatically keep In-Stock day counts up to date when app wakes up, gains focus, or crosses midnight
+  useEffect(() => {
+    const syncLiveInStockDays = () => {
+      setRecords((prev) => {
+        let changed = false;
+        const updated = prev.map((r) => {
+          const refreshed = refreshRecordDays(r);
+          if (refreshed.totalDays !== r.totalDays || refreshed.dayStatus !== r.dayStatus) {
+            changed = true;
+            return refreshed;
+          }
+          return r;
+        });
+        if (changed) {
+          saveRecordsToStorage(updated);
+          return updated;
+        }
+        return prev;
+      });
+    };
+
+    syncLiveInStockDays();
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        syncLiveInStockDays();
+      }
+    };
+
+    window.addEventListener('focus', syncLiveInStockDays);
+    document.addEventListener('visibilitychange', handleVisibility);
+    const intervalId = window.setInterval(syncLiveInStockDays, 60_000);
+
+    return () => {
+      window.removeEventListener('focus', syncLiveInStockDays);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      window.clearInterval(intervalId);
+    };
+  }, []);
 
   const handleChangeBusinessName = (newName: string) => {
     setBusinessName(newName);
@@ -143,16 +183,17 @@ export default function App() {
 
         importedData.forEach((importedItem: VehicleRecord) => {
           if (!importedItem.plate) return;
-          const cleanPlate = normalizePlate(importedItem.plate);
+          const refreshedItem = refreshRecordDays(importedItem);
+          const cleanPlate = normalizePlate(refreshedItem.plate);
           const existingIndex = currentRecords.findIndex(
             (r) => normalizePlate(r.plate) === cleanPlate
           );
 
           if (existingIndex !== -1) {
-            currentRecords[existingIndex] = importedItem;
+            currentRecords[existingIndex] = refreshedItem;
             updatedCount++;
           } else {
-            currentRecords.unshift(importedItem);
+            currentRecords.unshift(refreshedItem);
             addedCount++;
           }
         });

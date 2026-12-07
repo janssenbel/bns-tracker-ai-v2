@@ -12,26 +12,53 @@ export function formatCurrency(amount: number, currency: string = '₱'): string
   })}`;
 }
 
+function parseLocalCalendarDate(dateStr: string): Date | null {
+  if (!dateStr) return null;
+  const parts = dateStr.trim().split('-').map(Number);
+  if (parts.length === 3 && !parts.some(isNaN)) {
+    const [year, month, day] = parts;
+    const d = new Date(year, month - 1, day);
+    d.setHours(0, 0, 0, 0);
+    if (!isNaN(d.getTime())) return d;
+  }
+  const fallback = new Date(dateStr + 'T00:00:00');
+  if (!isNaN(fallback.getTime())) {
+    fallback.setHours(0, 0, 0, 0);
+    return fallback;
+  }
+  return null;
+}
+
 export function calculateDays(
   boughtVal: string,
-  soldVal: string
+  soldVal: string,
+  fallbackCreatedAt?: number
 ): {
   totalDays: number | null;
   status: 'Sold' | 'In Stock' | 'Invalid' | 'No Date';
   label: string;
 } {
-  if (!boughtVal) {
+  let dBought = parseLocalCalendarDate(boughtVal);
+
+  // If no Date Bought was entered on a saved record, fallback to the record's createdAt date
+  if (!dBought && fallbackCreatedAt) {
+    const createdDate = new Date(fallbackCreatedAt);
+    if (!isNaN(createdDate.getTime())) {
+      createdDate.setHours(0, 0, 0, 0);
+      dBought = createdDate;
+    }
+  }
+
+  if (!dBought) {
+    if (soldVal) {
+      return { totalDays: null, status: 'Sold', label: 'Sold' };
+    }
     return { totalDays: null, status: 'No Date', label: '—' };
   }
 
-  const dBought = new Date(boughtVal + 'T00:00:00');
-  if (isNaN(dBought.getTime())) {
-    return { totalDays: null, status: 'Invalid', label: 'Invalid' };
-  }
-
   if (soldVal) {
-    const dSold = new Date(soldVal + 'T00:00:00');
-    if (isNaN(dSold.getTime())) {
+    const dSold = parseLocalCalendarDate(soldVal);
+    if (!dSold) {
       return { totalDays: null, status: 'Invalid', label: 'Invalid' };
     }
     const diffTime = dSold.getTime() - dBought.getTime();
@@ -45,8 +72,19 @@ export function calculateDays(
     now.setHours(0, 0, 0, 0);
     const diffTime = now.getTime() - dBought.getTime();
     const diffDays = Math.max(0, Math.round(diffTime / (1000 * 60 * 60 * 24)));
-    return { totalDays: diffDays, status: 'In Stock', label: `${diffDays}d (Stock)` };
+    return { totalDays: diffDays, status: 'In Stock', label: `${diffDays}d (In Stock)` };
   }
+}
+
+export function refreshRecordDays(record: VehicleRecord): VehicleRecord {
+  const live = calculateDays(record.dateBought || '', record.dateSold || '', record.createdAt);
+  const nextStatus =
+    live.status === 'No Date' && !record.dateSold ? 'In Stock' : live.status;
+  return {
+    ...record,
+    totalDays: live.totalDays,
+    dayStatus: nextStatus,
+  };
 }
 
 export function generateFullHtmlDocument(
@@ -109,6 +147,8 @@ export function generateFullHtmlDocument(
   }
 
   const profitColor = (record.profit || 0) >= 0 ? '#059669' : '#e11d48';
+  const liveDays = calculateDays(record.dateBought || '', record.dateSold || '', record.createdAt);
+  const holdingDaysVal = liveDays.totalDays !== null ? liveDays.totalDays : record.totalDays;
 
   return `
     <div style="font-family: system-ui, -apple-system, sans-serif; color: #0f172a; max-width: 800px; margin: 0 auto; background: #ffffff; padding: 4px;">
@@ -141,7 +181,7 @@ export function generateFullHtmlDocument(
           <div style="font-size: 9pt; color: #334155; margin-top: 6px; line-height: 1.45;">
             📅 Bought: <strong>${record.dateBought || 'N/A'}</strong><br>
             🏷️ Sold: <strong>${record.dateSold || 'Still in Inventory (Active)'}</strong><br>
-            ⏱️ Holding Period: <strong>${record.totalDays !== null ? `${record.totalDays} Days` : 'N/A'}</strong>
+            ⏱️ Holding Period: <strong>${holdingDaysVal !== null && holdingDaysVal !== undefined ? `${holdingDaysVal} Days (${record.dateSold ? 'Sold' : 'In Stock'})` : 'N/A'}</strong>
           </div>
         </div>
 
