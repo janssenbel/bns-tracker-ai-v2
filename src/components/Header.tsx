@@ -35,11 +35,11 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full bg-slate-900 border-b border-slate-800 text-white shadow-lg transition-colors">
+      <header className="sticky top-0 z-40 w-full bg-slate-900 border-t-2 border-t-orange-500 border-b border-slate-800 text-white shadow-lg transition-colors">
         <div className="max-w-7xl mx-auto px-3.5 sm:px-6 py-2.5 sm:py-3.5 flex items-center justify-between gap-2">
           {/* Brand */}
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden shadow-md shadow-red-600/25 ring-2 ring-red-500/50 shrink-0 bg-red-600">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden shadow-md shadow-orange-600/25 ring-2 ring-orange-500/60 shrink-0 bg-red-600">
               <img
                 src={iconUrl}
                 alt={`${businessName} Icon`}
@@ -50,10 +50,10 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="flex items-center gap-2">
                 <h1 className="text-base sm:text-2xl font-black tracking-tight text-white flex items-center gap-1 truncate">
                   <span>{primary}</span>
-                  {accent && <span className="text-amber-400 truncate">{accent}</span>}
+                  {accent && <span className="text-orange-500 truncate">{accent}</span>}
                 </h1>
-                <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30 shrink-0">
-                  <ShieldCheck className="w-3 h-3" /> BNS Pro
+                <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold text-orange-400 shrink-0">
+                  <ShieldCheck className="w-3.5 h-3.5" /> BNS Pro
                 </span>
               </div>
               <p className="text-[11px] sm:text-xs text-slate-400 truncate">
@@ -68,32 +68,32 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => setShowInstallGuide(true)}
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/30 transition-all cursor-pointer shadow-xs active:scale-95"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 border border-orange-500/35 transition-all cursor-pointer shadow-xs active:scale-95 whitespace-nowrap"
               title={`Add ${businessName} to iPhone Home Screen`}
             >
-              <Smartphone className="w-3.5 h-3.5 text-amber-400" />
+              <Smartphone className="w-3.5 h-3.5 text-orange-400" />
               <span className="hidden sm:inline">Add to iPhone</span>
             </button>
 
-            <div className="hidden lg:flex items-center gap-2 text-xs text-slate-300 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700/60 font-mono">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>{totalSavedUnits} {totalSavedUnits === 1 ? 'Unit' : 'Units'} Tracked</span>
+            <div className="hidden lg:flex items-center gap-1.5 text-xs text-slate-300 px-2.5 py-1 font-mono tabular-nums whitespace-nowrap">
+              <span className="text-orange-400 font-bold">{totalSavedUnits}</span>
+              <span>{totalSavedUnits === 1 ? 'Unit Tracked' : 'Units Tracked'}</span>
             </div>
 
             <button
               type="button"
               onClick={onToggleTheme}
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 hover:border-slate-600 transition-all cursor-pointer shadow-sm active:scale-95"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-orange-300 border border-slate-700 hover:border-orange-500/50 transition-all cursor-pointer shadow-sm active:scale-95 whitespace-nowrap"
               title="Toggle Dark / Light Theme"
             >
               {theme === 'dark' ? (
                 <>
-                  <Sun className="w-4 h-4 text-amber-400" />
+                  <Sun className="w-4 h-4 text-orange-400" />
                   <span className="text-[11px] sm:text-xs text-slate-200">Light</span>
                 </>
               ) : (
                 <>
-                  <Moon className="w-4 h-4 text-indigo-300" />
+                  <Moon className="w-4 h-4 text-orange-300" />
                   <span className="text-[11px] sm:text-xs text-slate-200">Dark</span>
                 </>
               )}
@@ -117,7 +117,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             {/* App Icon Preview */}
             <div className="flex flex-col items-center justify-center pt-2">
-              <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-xl ring-4 ring-red-500/50 mb-3 bg-red-600">
+              <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-xl ring-4 ring-orange-500/50 mb-3 bg-red-600">
                 <img
                   src={iconUrl}
                   alt={`${businessName} iPhone App Icon`}
@@ -125,35 +125,35 @@ export const Header: React.FC<HeaderProps> = ({
                 />
               </div>
               <h3 className="text-lg font-black text-white">{businessName}</h3>
-              <p className="text-xs text-amber-400 font-bold">iPhone Home Screen Icon Ready</p>
+              <p className="text-xs text-orange-400 font-bold">iPhone Home Screen Icon Ready</p>
             </div>
 
             {/* Step-by-Step Instructions */}
             <div className="bg-slate-800/80 rounded-2xl p-4 text-left text-xs space-y-3 border border-slate-700/80">
               <div className="flex items-start gap-2.5">
-                <div className="w-6 h-6 rounded-full bg-blue-600/30 text-blue-400 flex items-center justify-center font-bold shrink-0 mt-0.5">
+                <div className="w-6 h-6 rounded-full bg-orange-600/30 text-orange-400 flex items-center justify-center font-bold shrink-0 mt-0.5">
                   1
                 </div>
                 <div>
-                  Tap the <strong className="text-white">Share</strong> button <Share className="w-3.5 h-3.5 inline mx-1 text-blue-400" /> at the bottom of Safari.
+                  Tap the <strong className="text-white">Share</strong> button <Share className="w-3.5 h-3.5 inline mx-1 text-orange-400" /> at the bottom of Safari.
                 </div>
               </div>
 
               <div className="flex items-start gap-2.5">
-                <div className="w-6 h-6 rounded-full bg-blue-600/30 text-blue-400 flex items-center justify-center font-bold shrink-0 mt-0.5">
+                <div className="w-6 h-6 rounded-full bg-orange-600/30 text-orange-400 flex items-center justify-center font-bold shrink-0 mt-0.5">
                   2
                 </div>
                 <div>
-                  Scroll down and tap <strong className="text-white">Add to Home Screen</strong> <PlusSquare className="w-3.5 h-3.5 inline mx-1 text-amber-400" />.
+                  Scroll down and tap <strong className="text-white">Add to Home Screen</strong> <PlusSquare className="w-3.5 h-3.5 inline mx-1 text-orange-400" />.
                 </div>
               </div>
 
               <div className="flex items-start gap-2.5">
-                <div className="w-6 h-6 rounded-full bg-blue-600/30 text-blue-400 flex items-center justify-center font-bold shrink-0 mt-0.5">
+                <div className="w-6 h-6 rounded-full bg-orange-600/30 text-orange-400 flex items-center justify-center font-bold shrink-0 mt-0.5">
                   3
                 </div>
                 <div>
-                  Tap <strong className="text-amber-300">Add</strong>. The red &amp; white car icon will appear on your iPhone screen!
+                  Tap <strong className="text-orange-300">Add</strong>. The red &amp; white car icon will appear on your iPhone screen!
                 </div>
               </div>
             </div>
@@ -161,7 +161,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => setShowInstallGuide(false)}
-              className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl transition-colors"
+              className="w-full py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-bold text-sm rounded-xl transition-colors cursor-pointer"
             >
               Got It
             </button>

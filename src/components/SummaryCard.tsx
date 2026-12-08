@@ -39,7 +39,7 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({
   return (
     <div className="space-y-3.5 sm:space-y-4">
       {/* 1. Live Vehicle Tag Card */}
-      <div className="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 shadow-lg border border-slate-800 flex items-center gap-3.5">
+      <div className="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 shadow-lg border border-orange-500/40 flex items-center gap-3.5">
         {photoUrl ? (
           <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border border-slate-700 bg-slate-800 shrink-0 shadow-sm">
             <img
@@ -81,7 +81,7 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({
           <button
             type="button"
             onClick={onOpenDealSheet}
-            className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:hover:bg-blue-900/60 dark:text-blue-300 border border-blue-200 dark:border-blue-800 transition-all cursor-pointer shadow-xs active:scale-95"
+            className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-50 hover:bg-orange-100 text-orange-700 dark:bg-orange-950/60 dark:hover:bg-orange-900/60 dark:text-orange-300 border border-orange-200 dark:border-orange-800 transition-all cursor-pointer shadow-xs active:scale-95"
             title="Open Deal Settlement Statement to Print or Export PDF"
           >
             <Printer className="w-3.5 h-3.5" />
@@ -99,7 +99,7 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({
                 className="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3 sm:p-3.5 border border-slate-200/80 dark:border-slate-700/80 flex flex-col justify-between"
               >
                 <div className="flex items-center justify-between mb-1">
-                  <span className="font-extrabold text-xs text-blue-600 dark:text-blue-400 uppercase flex items-center gap-1 truncate">
+                  <span className="font-extrabold text-xs text-orange-600 dark:text-orange-400 uppercase flex items-center gap-1 truncate">
                     👤 {p.name}
                   </span>
                   <span className="text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400 shrink-0">
@@ -108,7 +108,7 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({
                 </div>
 
                 <div className="my-1">
-                  <div className="text-lg sm:text-xl font-black font-mono text-blue-600 dark:text-blue-400 tracking-tight truncate">
+                  <div className="text-lg sm:text-xl font-black font-mono text-orange-600 dark:text-orange-400 tracking-tight truncate">
                     {formatCurrency(p.payout, currency)}
                   </div>
                 </div>
@@ -205,7 +205,7 @@ export const SummaryCard: React.FC<SummaryCardProps> = ({
             <span className="flex items-center justify-center gap-1 text-[10px] font-extrabold uppercase text-slate-400 mb-0.5 whitespace-nowrap">
               <Clock className="w-2.5 h-2.5 shrink-0" /> Turnover
             </span>
-            <span className="block text-xs sm:text-sm font-black font-mono text-blue-600 dark:text-blue-400 truncate">
+            <span className="block text-xs sm:text-sm font-black font-mono text-orange-600 dark:text-orange-400 truncate">
               {turnoverLabel || '—'}
             </span>
           </div>

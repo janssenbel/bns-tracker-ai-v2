@@ -138,13 +138,13 @@ export const DealSheetModal: React.FC<DealSheetModalProps> = ({
         <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 print-hide">
           <div className="min-w-0 pr-2">
             <div className="flex items-center gap-2">
-              <FileText className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 dark:text-blue-400 shrink-0" />
+              <FileText className="w-4 h-4 sm:w-5 sm:h-5 text-orange-600 dark:text-orange-400 shrink-0" />
               <h3 className="text-sm sm:text-lg font-black text-slate-900 dark:text-white truncate">
                 Deal Settlement Statement
               </h3>
             </div>
             <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
-              {record.title} <span className="font-mono font-bold text-amber-600 dark:text-amber-400">({record.plate})</span>
+              {record.title} <span className="font-mono font-bold text-orange-600 dark:text-orange-400">({record.plate})</span>
             </p>
           </div>
 
@@ -160,8 +160,8 @@ export const DealSheetModal: React.FC<DealSheetModalProps> = ({
         {/* Modal Actions Bar */}
         <div className="p-3 sm:p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-800/40 print-hide">
           {/* iOS / Mobile Tip */}
-          <div className="flex items-start gap-2 bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 p-2.5 sm:p-3 rounded-xl text-[11px] sm:text-xs text-blue-900 dark:text-blue-300 mb-2.5 sm:mb-3">
-            <Smartphone className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
+          <div className="flex items-start gap-2 bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-900/60 p-2.5 sm:p-3 rounded-xl text-[11px] sm:text-xs text-orange-900 dark:text-orange-300 mb-2.5 sm:mb-3">
+            <Smartphone className="w-4 h-4 text-orange-600 dark:text-orange-400 shrink-0 mt-0.5" />
             <div>
               <strong className="font-bold">iPhone &amp; Mobile:</strong> Tap <strong>&quot;Save to Files / Share&quot;</strong> to export the PDF to iOS Files, WhatsApp, or AirDrop. Tap <strong>&quot;Print / PDF&quot;</strong> for AirPrint, or <strong>&quot;Download PDF (.zip)&quot;</strong> to get the PDF in a ZIP file.
             </div>
@@ -171,7 +171,7 @@ export const DealSheetModal: React.FC<DealSheetModalProps> = ({
             <button
               type="button"
               onClick={handleShareDirect}
-              className="col-span-2 sm:col-span-1 flex items-center justify-center gap-2 py-2.5 px-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md shadow-blue-600/20 transition-all cursor-pointer whitespace-nowrap"
+              className="col-span-2 sm:col-span-1 flex items-center justify-center gap-2 py-2.5 px-3 bg-orange-600 hover:bg-orange-500 active:bg-orange-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md shadow-orange-600/20 transition-all cursor-pointer whitespace-nowrap"
               title="Share PDF or save to iPhone Files app"
             >
               <Share2 className="w-4 h-4 shrink-0" />
@@ -184,7 +184,7 @@ export const DealSheetModal: React.FC<DealSheetModalProps> = ({
               className="flex items-center justify-center gap-1.5 sm:gap-2 py-2.5 px-3 bg-slate-800 hover:bg-slate-900 active:bg-slate-950 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition-all cursor-pointer dark:bg-slate-700 dark:hover:bg-slate-600 whitespace-nowrap"
               title="AirPrint or view PDF"
             >
-              <Printer className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400 shrink-0" />
+              <Printer className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-orange-400 shrink-0" />
               Print / PDF
             </button>
 
@@ -197,12 +197,12 @@ export const DealSheetModal: React.FC<DealSheetModalProps> = ({
             >
               {isZipping ? (
                 <>
-                  <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600 animate-spin shrink-0" />
+                  <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-orange-600 animate-spin shrink-0" />
                   <span>Zipping PDF...</span>
                 </>
               ) : (
                 <>
-                  <FileArchive className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500 shrink-0" />
+                  <FileArchive className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-orange-500 shrink-0" />
                   <span>Download PDF (.zip)</span>
                 </>
               )}

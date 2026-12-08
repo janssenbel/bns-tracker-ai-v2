@@ -17,12 +17,12 @@ export const Toast: React.FC<ToastProps> = ({ message, type = 'success' }) => {
       <div
         className={`flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold border backdrop-blur-md ${
           isSuccess
-            ? 'bg-emerald-500/95 text-white border-emerald-400 shadow-emerald-500/20'
-            : 'bg-blue-600/95 text-white border-blue-400 shadow-blue-600/20'
+            ? 'bg-emerald-600/95 text-white border-emerald-400 shadow-emerald-500/20'
+            : 'bg-orange-600/95 text-white border-orange-400 shadow-orange-600/20'
         }`}
       >
         {isSuccess ? (
-          <CheckCircle2 className="w-4 h-4 shrink-0 text-amber-300" />
+          <CheckCircle2 className="w-4 h-4 shrink-0 text-white" />
         ) : (
           <Info className="w-4 h-4 shrink-0 text-white" />
         )}

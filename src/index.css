@@ -12,15 +12,21 @@
   }
 }
 
-/* Custom Uniform Plate Badge */
+/* Custom Uniform Plate Badge - Racing Orange Edition */
 .plate-badge {
   font-family: 'JetBrains Mono', monospace;
-  background-color: #fef08a;
-  color: #713f12;
-  border: 1px solid #eab308;
+  background-color: #ffedd5;
+  color: #9a3412;
+  border: 1px solid #f97316;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.dark .plate-badge {
+  background-color: rgba(234, 88, 12, 0.2);
+  color: #fdba74;
+  border-color: rgba(249, 115, 22, 0.55);
 }
 
 /* Print specific styles */

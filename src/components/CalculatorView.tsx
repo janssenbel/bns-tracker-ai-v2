@@ -442,7 +442,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
           <div className="bg-slate-50 dark:bg-slate-800/60 p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-700/80 space-y-1.5">
             <div className="flex items-center justify-between text-[11px] sm:text-xs font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               <span>Select Vehicle Unit</span>
-              <span className="font-mono text-blue-600 dark:text-blue-400 normal-case">
+              <span className="font-mono text-orange-600 dark:text-orange-400 normal-case">
                 {records.length} {records.length === 1 ? 'Vehicle' : 'Vehicles'} Saved
               </span>
             </div>
@@ -450,7 +450,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
               <select
                 value={activeUnitId ?? 'new'}
                 onChange={handleDropdownSelect}
-                className="flex-1 min-w-0 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none cursor-pointer truncate"
+                className="flex-1 min-w-0 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-900 dark:text-white focus:ring-2 focus:ring-orange-500 outline-none cursor-pointer truncate"
               >
                 <option value="new">- - - - - (New Vehicle Deal)</option>
                 {records.map((r) => (
@@ -463,7 +463,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
               <button
                 type="button"
                 onClick={handleResetForm}
-                className="shrink-0 flex items-center justify-center gap-1 px-3.5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm rounded-xl transition-all cursor-pointer shadow-sm active:scale-95"
+                className="shrink-0 flex items-center justify-center gap-1 px-3.5 py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-extrabold text-xs sm:text-sm rounded-xl transition-all cursor-pointer shadow-sm shadow-orange-600/20 active:scale-95"
                 title="Start a fresh car deal"
               >
                 <Plus className="w-4 h-4 stroke-[2.5]" />
@@ -491,7 +491,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
               <select
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value as CurrencySymbol)}
-                className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-xs font-extrabold rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-blue-500 outline-none cursor-pointer"
+                className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-xs font-extrabold rounded-lg px-2.5 py-1.5 focus:ring-2 focus:ring-orange-500 outline-none cursor-pointer"
               >
                 <option value="₱">₱ (PHP)</option>
                 <option value="$">$ (USD)</option>
@@ -514,7 +514,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
                 value={year}
                 onChange={(e) => setYear(e.target.value)}
                 placeholder="2021"
-                className="w-full font-mono bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500 outline-none font-semibold"
+                className="w-full font-mono bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-orange-500 outline-none font-semibold"
               />
             </div>
             <div className="col-span-8 sm:col-span-4">
@@ -526,7 +526,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
                 value={make}
                 onChange={(e) => setMake(e.target.value)}
                 placeholder="Toyota"
-                className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500 outline-none font-semibold"
+                className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-orange-500 outline-none font-semibold"
               />
             </div>
             <div className="col-span-12 sm:col-span-5">
@@ -538,17 +538,17 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
                 value={model}
                 onChange={(e) => setModel(e.target.value)}
                 placeholder="Fortuner 2.8 V"
-                className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500 outline-none font-semibold"
+                className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-orange-500 outline-none font-semibold"
               />
             </div>
           </div>
 
           {/* Plate Number */}
-          <div className="bg-amber-50/60 dark:bg-amber-950/20 p-3 sm:p-3.5 rounded-2xl border border-amber-200/80 dark:border-amber-900/50">
-            <label className="flex items-center justify-between text-[11px] sm:text-xs font-extrabold text-amber-900 dark:text-amber-300 mb-1.5">
+          <div className="bg-orange-50/70 dark:bg-orange-950/25 p-3 sm:p-3.5 rounded-2xl border border-orange-200/80 dark:border-orange-900/50">
+            <label className="flex items-center justify-between text-[11px] sm:text-xs font-extrabold text-orange-900 dark:text-orange-300 mb-1.5">
               <span>
                 Plate Number / Conduction Sticker{' '}
-                <span className="text-blue-600 dark:text-blue-400">* (Key for Updates)</span>
+                <span className="text-orange-600 dark:text-orange-400">* (Key for Updates)</span>
               </span>
             </label>
             <input
@@ -556,7 +556,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
               value={plate}
               onChange={(e) => setPlate(e.target.value.toUpperCase())}
               placeholder="ABC 1234"
-              className="w-full font-mono font-black tracking-wider text-base sm:text-lg bg-white dark:bg-slate-900 border-2 border-amber-300 dark:border-amber-700/80 rounded-xl px-3 py-2 text-slate-900 dark:text-white uppercase focus:ring-2 focus:ring-amber-500 outline-none"
+              className="w-full font-mono font-black tracking-wider text-base sm:text-lg bg-white dark:bg-slate-900 border-2 border-orange-300 dark:border-orange-700/80 rounded-xl px-3 py-2 text-slate-900 dark:text-white uppercase focus:ring-2 focus:ring-orange-500 outline-none"
             />
           </div>
 
@@ -564,7 +564,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
           <div className="bg-slate-50 dark:bg-slate-800/40 p-3 sm:p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80">
             <div className="flex items-center justify-between gap-2 mb-2">
               <label className="flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-wide text-slate-600 dark:text-slate-300">
-                <Camera className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+                <Camera className="w-3.5 h-3.5 text-orange-600 dark:text-orange-400" />
                 <span>Vehicle Photo</span>
                 <span className="font-normal text-[10px] text-slate-400 dark:text-slate-500 normal-case">
                   (1 Photo • Shows Thumbnail in Inventory)
@@ -612,7 +612,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
                   <button
                     type="button"
                     onClick={() => photoInputRef.current?.click()}
-                    className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:hover:bg-blue-900/60 dark:text-blue-300 border border-blue-200 dark:border-blue-800 transition-colors cursor-pointer"
+                    className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-orange-50 hover:bg-orange-100 text-orange-700 dark:bg-orange-950/60 dark:hover:bg-orange-900/60 dark:text-orange-300 border border-orange-200 dark:border-orange-800 transition-colors cursor-pointer"
                   >
                     <ImageIcon className="w-3 h-3" />
                     <span>Change Photo</span>
@@ -623,9 +623,9 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
               <button
                 type="button"
                 onClick={() => photoInputRef.current?.click()}
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-500 bg-white/70 dark:bg-slate-900/50 hover:bg-blue-50/40 dark:hover:bg-slate-800/70 text-slate-600 dark:text-slate-300 text-xs font-bold transition-all cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-orange-500 dark:hover:border-orange-500 bg-white/70 dark:bg-slate-900/50 hover:bg-orange-50/40 dark:hover:bg-slate-800/70 text-slate-600 dark:text-slate-300 text-xs font-bold transition-all cursor-pointer"
               >
-                <Camera className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                <Camera className="w-4 h-4 text-orange-600 dark:text-orange-400" />
                 <span>Add / Take Car Photo</span>
               </button>
             )}
@@ -658,7 +658,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
                       const dd = String(now.getDate()).padStart(2, '0');
                       setDateBought(`${yyyy}-${mm}-${dd}`);
                     }}
-                    className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/80 border border-blue-200 dark:border-blue-800/80 transition-colors cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-bold text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-950/60 hover:bg-orange-100 dark:hover:bg-orange-900/80 border border-orange-200 dark:border-orange-800/80 transition-colors cursor-pointer shrink-0"
                     title="Set Date Bought to Today"
                   >
                     <span>Today</span>
@@ -669,7 +669,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
                 type="date"
                 value={dateBought}
                 onChange={(e) => setDateBought(e.target.value)}
-                className="w-full min-w-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-xs sm:text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none font-mono"
+                className="w-full min-w-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-xs sm:text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-orange-500 outline-none font-mono"
               />
             </div>
             <div className="min-w-0">
@@ -689,7 +689,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
                         setDateSold('');
                       }
                     }}
-                    className="w-3.5 h-3.5 rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-600 cursor-pointer shrink-0"
+                    className="w-3.5 h-3.5 rounded text-orange-600 focus:ring-orange-500 border-slate-300 dark:border-slate-600 cursor-pointer shrink-0"
                     title={dateSold ? 'Uncheck to remove Date Sold (mark In Stock)' : 'Check to mark as Sold today'}
                   />
                   <span className="truncate">Date Sold</span>
@@ -714,20 +714,14 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
                 type="date"
                 value={dateSold}
                 onChange={(e) => setDateSold(e.target.value)}
-                className="w-full min-w-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-xs sm:text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none font-mono"
+                className="w-full min-w-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-xs sm:text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-orange-500 outline-none font-mono"
               />
             </div>
             <div className="col-span-2 sm:col-span-1 bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 flex sm:flex-col justify-between sm:justify-center items-center text-center">
               <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                {!dateSold && (
-                  <span
-                    className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse shrink-0"
-                    title="Automatically counts days in stock every day"
-                  />
-                )}
                 <span>{dateSold ? 'Sold Holding Days' : 'In-Stock Days (Auto)'}</span>
               </span>
-              <span className="text-sm font-black font-mono text-blue-600 dark:text-blue-400 sm:mt-0.5">
+              <span className="text-sm font-black font-mono text-orange-600 dark:text-orange-400 sm:mt-0.5">
                 {daysInfo.label}
               </span>
             </div>
@@ -773,21 +767,21 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
                     <button
                       type="button"
                       onClick={() => handleApplySplitPreset([50, 50])}
-                      className="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 hover:bg-blue-600 hover:text-white transition-colors cursor-pointer"
+                      className="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 hover:bg-orange-600 hover:text-white transition-colors cursor-pointer"
                     >
                       50/50
                     </button>
                     <button
                       type="button"
                       onClick={() => handleApplySplitPreset([60, 40])}
-                      className="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 hover:bg-blue-600 hover:text-white transition-colors cursor-pointer"
+                      className="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 hover:bg-orange-600 hover:text-white transition-colors cursor-pointer"
                     >
                       60/40
                     </button>
                     <button
                       type="button"
                       onClick={() => handleApplySplitPreset([70, 30])}
-                      className="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 hover:bg-blue-600 hover:text-white transition-colors cursor-pointer"
+                      className="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-700 hover:bg-orange-600 hover:text-white transition-colors cursor-pointer"
                     >
                       70/30
                     </button>
@@ -800,7 +794,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
                     <CheckCircle2 className="w-3.5 h-3.5" /> Balanced (100%)
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300 border border-orange-300 dark:border-orange-800">
                     <AlertCircle className="w-3.5 h-3.5" /> Adjust ({totalSharesPct > 100 ? '+' : ''}
                     {(totalSharesPct - 100).toFixed(1)}%)
                   </span>
@@ -822,7 +816,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
                     onClick={() => setActivePartnerId(p.id)}
                     className={`flex items-center gap-1.5 sm:gap-2 py-2 px-3 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                       isActive
-                        ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30 font-extrabold'
+                        ? 'bg-orange-600 text-white shadow-md shadow-orange-600/30 font-extrabold'
                         : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                     }`}
                   >
@@ -830,7 +824,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
                     <span
                       className={`font-mono text-[11px] px-1.5 py-0.5 rounded-md ${
                         isActive
-                          ? 'bg-blue-800/80 text-amber-300'
+                          ? 'bg-orange-900/60 text-orange-100'
                           : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
                       }`}
                     >
@@ -866,7 +860,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
                       handleUpdatePartnerName(currentActivePartner.id, e.target.value)
                     }
                     placeholder="Enter partner name"
-                    className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-orange-500"
                   />
                 </div>
 
@@ -883,7 +877,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
                       handleUpdatePartnerShare(currentActivePartner.id, e.target.value)
                     }
                     placeholder="50"
-                    className="w-full font-mono bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full font-mono bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-orange-500"
                   />
                 </div>
 
@@ -912,7 +906,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
                       key={tmpl}
                       type="button"
                       onClick={() => handleAddExpenseRow(currentActivePartner.id, tmpl)}
-                      className="shrink-0 text-[11px] font-semibold bg-white dark:bg-slate-900 hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1 transition-colors cursor-pointer whitespace-nowrap"
+                      className="shrink-0 text-[11px] font-semibold bg-white dark:bg-slate-900 hover:bg-orange-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1 transition-colors cursor-pointer whitespace-nowrap"
                     >
                       + {tmpl}
                     </button>
@@ -929,7 +923,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
                   <button
                     type="button"
                     onClick={() => handleAddExpenseRow(currentActivePartner.id, '')}
-                    className="flex items-center gap-1 text-xs font-bold text-blue-600 dark:text-blue-400 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2.5 py-1 rounded-lg hover:bg-blue-50 transition-colors cursor-pointer"
+                    className="flex items-center gap-1 text-xs font-bold text-orange-600 dark:text-orange-400 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2.5 py-1 rounded-lg hover:bg-orange-50 transition-colors cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" /> Add Expense
                   </button>
@@ -991,7 +985,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
                 {/* Partner Subtotal */}
                 <div className="flex items-center justify-between pt-2 text-xs font-extrabold text-slate-700 dark:text-slate-300">
                   <span>{currentActivePartner.name}&apos;s Subtotal Outlay:</span>
-                  <span className="font-mono text-sm text-blue-600 dark:text-blue-400">
+                  <span className="font-mono text-sm text-orange-600 dark:text-orange-400">
                     {formatCurrency(currentPartnerSpent, currency)}
                   </span>
                 </div>
@@ -1006,7 +1000,7 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
                 type="checkbox"
                 checked={autoBackupEnabled}
                 onChange={(e) => onToggleAutoBackup(e.target.checked)}
-                className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300 dark:border-slate-700 cursor-pointer shrink-0"
+                className="w-4 h-4 rounded text-orange-600 focus:ring-orange-500 border-slate-300 dark:border-slate-700 cursor-pointer shrink-0"
               />
               <span className="font-bold text-slate-700 dark:text-slate-300">
                 Auto-download backup file on save
@@ -1022,9 +1016,9 @@ export const CalculatorView: React.FC<CalculatorViewProps> = ({
             <button
               type="button"
               onClick={handleSave}
-              className="flex-1 flex items-center justify-center gap-2 py-3.5 px-4 sm:px-6 bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-700 text-white font-extrabold text-sm rounded-xl sm:rounded-2xl shadow-lg transition-all cursor-pointer active:scale-98"
+              className="flex-1 flex items-center justify-center gap-2 py-3.5 px-4 sm:px-6 bg-orange-600 hover:bg-orange-500 text-white font-extrabold text-sm rounded-xl sm:rounded-2xl shadow-lg shadow-orange-600/25 transition-all cursor-pointer active:scale-98"
             >
-              <Save className="w-4 h-4 text-amber-300 shrink-0" />
+              <Save className="w-4 h-4 text-white shrink-0" />
               <span>Save / Update Record</span>
             </button>
 

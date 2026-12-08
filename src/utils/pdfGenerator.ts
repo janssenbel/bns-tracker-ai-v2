@@ -40,13 +40,13 @@ export function generateDealSettlementPdf(
   const plateX = pageWidth - margin - plateWidth;
   const plateY = y - 14;
 
-  // Yellow badge background
-  doc.setFillColor(254, 240, 138); // #fef08a
-  doc.setDrawColor(234, 179, 8); // #eab308
+  // Racing Orange badge background
+  doc.setFillColor(255, 237, 213); // #ffedd5
+  doc.setDrawColor(249, 115, 22); // #f97316
   doc.setLineWidth(1.5);
   doc.roundedRect(plateX, plateY, plateWidth, 20, 4, 4, 'FD');
 
-  doc.setTextColor(113, 63, 18); // #713f12
+  doc.setTextColor(154, 52, 18); // #9a3412
   doc.text(plateText, plateX + 10, plateY + 14);
 
   // Subtitle
@@ -214,7 +214,7 @@ export function generateDealSettlementPdf(
     doc.text(formatCurrency(p.profitPortion || 0, record.currency || '₱'), margin + colW.partner + colW.share + colW.capital + colW.profit - 8, curY, { align: 'right' });
 
     doc.setFont('helvetica', 'bold');
-    doc.setTextColor(37, 99, 235); // #2563eb
+    doc.setTextColor(234, 88, 12); // #ea580c
     doc.text(formatCurrency(p.payout || 0, record.currency || '₱'), margin + contentWidth - 8, curY, { align: 'right' });
 
     y += 20;
@@ -237,7 +237,7 @@ export function generateDealSettlementPdf(
   doc.setTextColor(isProfit ? 5 : 225, isProfit ? 150 : 29, isProfit ? 105 : 72);
   doc.text(formatCurrency(record.profit || 0, record.currency || '₱'), margin + colW.partner + colW.share + colW.capital + colW.profit - 8, totY, { align: 'right' });
 
-  doc.setTextColor(37, 99, 235);
+  doc.setTextColor(234, 88, 12);
   doc.text(formatCurrency(record.sell || 0, record.currency || '₱'), margin + contentWidth - 8, totY, { align: 'right' });
 
   y += 26;
@@ -276,7 +276,7 @@ export function generateDealSettlementPdf(
       currY += 15;
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(8.5);
-      doc.setTextColor(37, 99, 235);
+      doc.setTextColor(234, 88, 12);
       doc.text(`${p.name.toUpperCase()}'S COSTS`, pX + 8, currY);
 
       currY += 12;

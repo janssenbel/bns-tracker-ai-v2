@@ -103,7 +103,7 @@ export function generateFullHtmlDocument(
           <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: right; font-family: monospace; white-space: nowrap;">${(p.share || 0).toFixed(1)}%</td>
           <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: right; font-family: monospace; white-space: nowrap;">${record.currency} ${(p.spent || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
           <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: right; font-family: monospace; white-space: nowrap; color: ${(p.profitPortion || 0) >= 0 ? '#059669' : '#e11d48'};">${record.currency} ${(p.profitPortion || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
-          <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: right; font-weight: 800; font-family: monospace; white-space: nowrap; color: #2563eb;">${record.currency} ${(p.payout || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
+          <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: right; font-weight: 800; font-family: monospace; white-space: nowrap; color: #ea580c;">${record.currency} ${(p.payout || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
         </tr>
       `;
 
@@ -123,7 +123,7 @@ export function generateFullHtmlDocument(
 
       partnerExpenseColumns += `
         <div style="border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px; background: #f8fafc;">
-          <h4 style="font-size: 9.5pt; text-transform: uppercase; color: #2563eb; margin-bottom: 6px; margin-top: 0; font-weight: 800;">👤 ${p.name}'s Itemized Costs</h4>
+          <h4 style="font-size: 9.5pt; text-transform: uppercase; color: #ea580c; margin-bottom: 6px; margin-top: 0; font-weight: 800;">👤 ${p.name}'s Itemized Costs</h4>
           <table style="width: 100%; border-collapse: collapse;">
             <tbody>${itemsHtml}</tbody>
             <tfoot>
@@ -166,7 +166,7 @@ export function generateFullHtmlDocument(
           </p>
         </div>
         <div style="text-align: right;">
-          <span style="display: inline-block; font-family: monospace; font-weight: 800; font-size: 11.5pt; padding: 4px 10px; border-radius: 6px; background: #fef08a; color: #713f12; border: 1.5px solid #eab308;">
+          <span style="display: inline-block; font-family: monospace; font-weight: 800; font-size: 11.5pt; padding: 4px 10px; border-radius: 6px; background: #ffedd5; color: #9a3412; border: 1.5px solid #f97316;">
             ${record.plate}
           </span>
           <div style="font-size: 8pt; color: #64748b; margin-top: 3px;">Ref ID: #${record.id}</div>
@@ -223,7 +223,7 @@ export function generateFullHtmlDocument(
                 <td colspan="2" style="padding: 7px 8px; border: 1px solid #cbd5e1;">Grand Total</td>
                 <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: right; font-family: monospace; white-space: nowrap; color:#e11d48;">${record.currency} ${(record.totalCapital || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
                 <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: right; font-family: monospace; white-space: nowrap; color:${profitColor};">${record.currency} ${(record.profit || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
-                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: right; font-family: monospace; white-space: nowrap; color:#2563eb;">${record.currency} ${(record.sell || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
+                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: right; font-family: monospace; white-space: nowrap; color:#ea580c;">${record.currency} ${(record.sell || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}</td>
               </tr>
             </tfoot>
           </table>

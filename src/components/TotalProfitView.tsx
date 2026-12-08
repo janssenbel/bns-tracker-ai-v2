@@ -166,7 +166,7 @@ export const TotalProfitView: React.FC<TotalProfitViewProps> = ({
         {/* PRIMARY FINANCIAL KPI CARDS (2x2 Grid in Portrait Mode, 4-col on Desktop) */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
           {/* Total Net Profit */}
-          <div className="bg-slate-50 dark:bg-slate-800/50 p-3.5 sm:p-5 rounded-2xl border-l-4 border-l-emerald-500 border-t border-r border-b border-slate-200/80 dark:border-slate-700/80 flex flex-col justify-between min-w-0">
+          <div className="bg-slate-50 dark:bg-slate-800/50 p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 flex flex-col justify-between min-w-0">
             <div>
               <span className="text-[10px] sm:text-xs font-extrabold uppercase text-slate-400 tracking-wider block truncate">
                 Total Net Profit (₱)
@@ -190,12 +190,12 @@ export const TotalProfitView: React.FC<TotalProfitViewProps> = ({
           </div>
 
           {/* Total Sales Revenue */}
-          <div className="bg-slate-50 dark:bg-slate-800/50 p-3.5 sm:p-5 rounded-2xl border-l-4 border-l-blue-500 border-t border-r border-b border-slate-200/80 dark:border-slate-700/80 flex flex-col justify-between min-w-0">
+          <div className="bg-slate-50 dark:bg-slate-800/50 p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 flex flex-col justify-between min-w-0">
             <div>
               <span className="text-[10px] sm:text-xs font-extrabold uppercase text-slate-400 tracking-wider block truncate">
                 Total Sales (Revenue)
               </span>
-              <div className="text-base sm:text-2xl lg:text-3xl font-black font-mono text-blue-600 dark:text-blue-400 mt-1 truncate">
+              <div className="text-base sm:text-2xl lg:text-3xl font-black font-mono text-orange-600 dark:text-orange-400 mt-1 truncate">
                 {formatCurrency(totalRevenue, cur)}
               </div>
             </div>
@@ -205,7 +205,7 @@ export const TotalProfitView: React.FC<TotalProfitViewProps> = ({
           </div>
 
           {/* Total Capital Outlay */}
-          <div className="bg-slate-50 dark:bg-slate-800/50 p-3.5 sm:p-5 rounded-2xl border-l-4 border-l-rose-500 border-t border-r border-b border-slate-200/80 dark:border-slate-700/80 flex flex-col justify-between min-w-0">
+          <div className="bg-slate-50 dark:bg-slate-800/50 p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 flex flex-col justify-between min-w-0">
             <div>
               <span className="text-[10px] sm:text-xs font-extrabold uppercase text-slate-400 tracking-wider block truncate">
                 Total Capital Outlay
@@ -220,12 +220,12 @@ export const TotalProfitView: React.FC<TotalProfitViewProps> = ({
           </div>
 
           {/* Avg Profit Per Vehicle */}
-          <div className="bg-slate-50 dark:bg-slate-800/50 p-3.5 sm:p-5 rounded-2xl border-l-4 border-l-amber-500 border-t border-r border-b border-slate-200/80 dark:border-slate-700/80 flex flex-col justify-between min-w-0">
+          <div className="bg-slate-50 dark:bg-slate-800/50 p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 flex flex-col justify-between min-w-0">
             <div>
               <span className="text-[10px] sm:text-xs font-extrabold uppercase text-slate-400 tracking-wider block truncate">
                 Avg Profit / Vehicle
               </span>
-              <div className="text-base sm:text-2xl lg:text-3xl font-black font-mono text-amber-600 dark:text-amber-400 mt-1 truncate">
+              <div className="text-base sm:text-2xl lg:text-3xl font-black font-mono text-orange-600 dark:text-orange-400 mt-1 truncate">
                 {formatCurrency(avgProfitPerCar, cur)}
               </div>
             </div>
@@ -244,21 +244,21 @@ export const TotalProfitView: React.FC<TotalProfitViewProps> = ({
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 text-slate-700 dark:text-slate-300">
-            <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>Sold Units:</span>
-            <strong className="font-mono text-blue-600 dark:text-blue-400 font-black">{soldCount}</strong>
+            <strong className="font-mono text-emerald-600 dark:text-emerald-400 font-black">{soldCount}</strong>
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 text-slate-700 dark:text-slate-300">
-            <Package className="w-4 h-4 text-amber-500 shrink-0" />
+            <Package className="w-4 h-4 text-orange-500 shrink-0" />
             <span>In Stock:</span>
-            <strong className="font-mono text-amber-600 dark:text-amber-400 font-black">{inStockCount}</strong>
+            <strong className="font-mono text-orange-600 dark:text-orange-400 font-black">{inStockCount}</strong>
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 text-slate-700 dark:text-slate-300">
-            <Clock className="w-4 h-4 text-indigo-500 shrink-0" />
+            <Clock className="w-4 h-4 text-orange-500 shrink-0" />
             <span>Avg Turnover:</span>
-            <strong className="font-mono text-indigo-600 dark:text-indigo-400 font-black">
+            <strong className="font-mono text-orange-600 dark:text-orange-400 font-black">
               {avgTurnoverDays !== null ? `${avgTurnoverDays}d` : '—'}
             </strong>
           </div>
@@ -277,7 +277,7 @@ export const TotalProfitView: React.FC<TotalProfitViewProps> = ({
               <>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                   <div className="flex items-center gap-2 min-w-0">
-                    <Users className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                    <Users className="w-4 h-4 text-orange-600 dark:text-orange-400 shrink-0" />
                     <h3 className="text-xs sm:text-base font-extrabold text-slate-900 dark:text-white truncate">
                       Partner Total Earnings &amp; Return on Capital
                     </h3>
@@ -299,7 +299,7 @@ export const TotalProfitView: React.FC<TotalProfitViewProps> = ({
                               onClick={() => setSelectedPartnerKey(key)}
                               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                                 isSelected
-                                  ? 'bg-blue-600 text-white shadow-xs font-extrabold'
+                                  ? 'bg-orange-600 text-white shadow-xs font-extrabold'
                                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-700/60'
                               }`}
                             >
@@ -330,7 +330,7 @@ export const TotalProfitView: React.FC<TotalProfitViewProps> = ({
                       {/* Partner Header & % of Profit Badge */}
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2 min-w-0">
-                          <span className="font-extrabold text-sm sm:text-base text-blue-600 dark:text-blue-400 uppercase flex items-center gap-1.5 truncate">
+                          <span className="font-extrabold text-sm sm:text-base text-orange-600 dark:text-orange-400 uppercase flex items-center gap-1.5 truncate">
                             👤 {p.name}
                           </span>
                           <span className="text-[11px] text-slate-400 font-medium">
@@ -392,7 +392,7 @@ export const TotalProfitView: React.FC<TotalProfitViewProps> = ({
                             <span className="text-[10px] font-sans font-extrabold uppercase tracking-wider text-slate-400">
                               Total Cumulative Return
                             </span>
-                            <span className="text-sm sm:text-base font-black text-blue-600 dark:text-blue-400 mt-1 truncate">
+                            <span className="text-sm sm:text-base font-black text-orange-600 dark:text-orange-400 mt-1 truncate">
                               {formatCurrency(p.totalPayout, cur)}
                             </span>
                           </div>
@@ -435,8 +435,8 @@ export const TotalProfitView: React.FC<TotalProfitViewProps> = ({
                                   <span
                                     className={`px-1.5 py-0.5 rounded font-extrabold text-[9px] shrink-0 ${
                                       isSold
-                                        ? 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300'
-                                        : 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'
+                                        ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+                                        : 'bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300'
                                     }`}
                                   >
                                     {isSold ? 'SOLD' : 'IN STOCK'}
@@ -470,7 +470,7 @@ export const TotalProfitView: React.FC<TotalProfitViewProps> = ({
                                     <span className="text-[9px] font-bold uppercase text-slate-400 block">
                                       Total Return
                                     </span>
-                                    <span className="font-mono font-bold text-blue-600 dark:text-blue-400">
+                                    <span className="font-mono font-bold text-orange-600 dark:text-orange-400">
                                       {formatCurrency(deal.payout, cur)}
                                     </span>
                                   </div>
@@ -520,8 +520,8 @@ export const TotalProfitView: React.FC<TotalProfitViewProps> = ({
                                       <span
                                         className={`px-2 py-0.5 rounded font-extrabold text-[10px] ${
                                           isSold
-                                            ? 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300'
-                                            : 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'
+                                            ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+                                            : 'bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300'
                                         }`}
                                       >
                                         {isSold ? 'SOLD' : 'IN STOCK'}
@@ -552,7 +552,7 @@ export const TotalProfitView: React.FC<TotalProfitViewProps> = ({
                                       {deal.roi >= 0 ? '+' : ''}
                                       {deal.roi.toFixed(1)}%
                                     </td>
-                                    <td className="py-2.5 px-3.5 text-right font-mono font-bold text-blue-600 dark:text-blue-400">
+                                    <td className="py-2.5 px-3.5 text-right font-mono font-bold text-orange-600 dark:text-orange-400">
                                       {formatCurrency(deal.payout, cur)}
                                     </td>
                                   </tr>
@@ -578,7 +578,7 @@ export const TotalProfitView: React.FC<TotalProfitViewProps> = ({
         <div className="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Award className="w-4 h-4 text-amber-500 shrink-0" />
+              <Award className="w-4 h-4 text-orange-500 shrink-0" />
               <h3 className="text-xs sm:text-base font-extrabold text-slate-900 dark:text-white">
                 Vehicle Profit Leaderboard
               </h3>
@@ -667,7 +667,7 @@ export const TotalProfitView: React.FC<TotalProfitViewProps> = ({
                       <th className="py-3 px-4">Plate</th>
                       <th className="py-3 px-4">Status</th>
                       <th
-                        className="py-3 px-4 text-right cursor-pointer hover:text-blue-600"
+                        className="py-3 px-4 text-right cursor-pointer hover:text-orange-600"
                         onClick={() => handleSort('capital')}
                       >
                         <div className="flex items-center justify-end gap-1">
@@ -676,7 +676,7 @@ export const TotalProfitView: React.FC<TotalProfitViewProps> = ({
                         </div>
                       </th>
                       <th
-                        className="py-3 px-4 text-right cursor-pointer hover:text-blue-600"
+                        className="py-3 px-4 text-right cursor-pointer hover:text-orange-600"
                         onClick={() => handleSort('sell')}
                       >
                         <div className="flex items-center justify-end gap-1">
@@ -685,7 +685,7 @@ export const TotalProfitView: React.FC<TotalProfitViewProps> = ({
                         </div>
                       </th>
                       <th
-                        className="py-3 px-4 text-right cursor-pointer hover:text-blue-600"
+                        className="py-3 px-4 text-right cursor-pointer hover:text-orange-600"
                         onClick={() => handleSort('profit')}
                       >
                         <div className="flex items-center justify-end gap-1">
@@ -694,7 +694,7 @@ export const TotalProfitView: React.FC<TotalProfitViewProps> = ({
                         </div>
                       </th>
                       <th
-                        className="py-3 px-4 text-right cursor-pointer hover:text-blue-600"
+                        className="py-3 px-4 text-right cursor-pointer hover:text-orange-600"
                         onClick={() => handleSort('margin')}
                       >
                         <div className="flex items-center justify-end gap-1">
@@ -737,8 +737,8 @@ export const TotalProfitView: React.FC<TotalProfitViewProps> = ({
                             <span
                               className={`px-2 py-0.5 rounded-md font-extrabold text-[10px] ${
                                 isSold
-                                  ? 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300'
-                                  : 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'
+                                  ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+                                  : 'bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300'
                               }`}
                             >
                               {isSold ? 'SOLD' : 'IN STOCK'}
